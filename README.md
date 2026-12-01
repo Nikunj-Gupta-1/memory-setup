@@ -2,6 +2,16 @@
 
 **Memory Setup** is a privacy-first, 100% offline media intelligence engine and **Offline Museum** builder. It transforms any unsorted folder of photos, videos, HEIC captures, Apple Live Photos, screenshots, and camera exports into a searchable local archive with facial recognition, offline GPS reverse-geocoding, and memory-bounded local Vision AI captions — without ever sending a file to the cloud.
 
+![Memory Setup Studio — Control Center UI](assets/studio_ui.png)
+
+```mermaid
+flowchart LR
+    S1["1. Ingest & Deduplicate\nMagic-byte sniffer + SHA-256"] --> S2["2. EXIF & 3D KD-Tree Geo\n15k cities (offline ECEF)"]
+    S2 --> S3["3. Validate & Quarantine\ndHash + Homework isolation"]
+    S3 --> S4["4. ArcFace + Ollama VLM\n512-d BLAS clusters + <2.5GB Moondream"]
+    S4 --> S5["5. Offline Museum\nSQLite FTS5 + HTTP 206 + Remote Lock"]
+```
+
 Built and battle-tested on a real **33,771-file personal archive (2007–2026)**, this repository contains both:
 1. **`memory_setup/`** — The universal standalone desktop Control Center GUI, headless CLI, and Python package.
 2. **`reference_pipeline/`** — The original 5-stage pipeline scripts, Swift Apple Vision extractor, museum HTML/server bundle, and architectural ledgers.
